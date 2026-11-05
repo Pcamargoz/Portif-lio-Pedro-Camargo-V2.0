@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import './FransNews.css';
+import { FransWhatsAppShowcase } from './FransWhatsAppShowcase';
 
 // Mídia do destaque ControlFree: troque só estas constantes quando a nova capa chegar.
 const MEDIA_SRC = '/media/capa_novidades_frans_v6.mp4';
@@ -65,16 +66,7 @@ export function FransNews() {
             <strong>Frans Editor</strong>
             <span className="frans-news__label">Em desenvolvimento</span>
           </li>
-          <li className="frans-news__card">
-            <strong>Frans WhatsApp</strong>
-            <p className="frans-news__card-line">App de WhatsApp para atendimento em equipe.</p>
-            <p className="frans-news__card-body">
-              O administrador conecta o número por QR code e a equipe atende pela mesma caixa de
-              entrada. Uma versão nova está em preparação, com equipe, atribuição de atendimento e
-              nomes dos contatos.
-            </p>
-            <span className="frans-news__label">Em desenvolvimento</span>
-          </li>
+          <FransWhatsAppShowcase />
         </ul>
       </div>
     </section>
