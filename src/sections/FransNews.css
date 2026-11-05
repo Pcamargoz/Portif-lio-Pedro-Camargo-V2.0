@@ -100,3 +100,7 @@
 .frans-news__hero-line { margin: 6px 0 0; font-size: clamp(16px, 2vw, 20px); line-height: 1.4; }
 .frans-news__card { padding: 18px 20px; min-height: 64px; }
 .frans-news__body { margin-bottom: 18px; }
+
+.frans-news__card-line { margin: 0; font-weight: 500; }
+.frans-news__card-body { margin: 0; opacity: .8; font-size: 15px; line-height: 1.5; }
+@media (min-width: 640px) { .frans-news__card:nth-child(3) { grid-column: 1 / -1; } }

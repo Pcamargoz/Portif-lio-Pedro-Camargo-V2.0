@@ -29,9 +29,9 @@ export function FransNews() {
         <div className="frans-news__text">
           <h2 className="frans-news__title" id="frans-news-titulo">Novidades Frans</h2>
           <p className="frans-news__body">
-            Dois apps grátis pra baixar: o Frans Orquestrador, que roda vários agentes de IA em
-            paralelo, cada um no seu terminal, e o Frans Editor, um editor de vídeo leve pra
-            desktop. Os dois rodam direto na sua máquina, sem servidor.
+            O Frans Orquestrador já está disponível para baixar: monte times de agentes num canvas,
+            ligue terminais e acompanhe tudo, direto no seu computador, sem servidor. O Frans Editor
+            e o Frans WhatsApp estão em desenvolvimento.
           </p>
           <a className="frans-news__btn" href={URL_DOWNLOADS} target="_blank" rel="noopener">
             Baixar
@@ -59,11 +59,21 @@ export function FransNews() {
         <ul className="frans-news__cards">
           <li className="frans-news__card">
             <strong>Frans Orquestrador</strong>
-            <span className="frans-news__label">Grátis no GitHub</span>
+            <span className="frans-news__label">Disponível para baixar</span>
           </li>
           <li className="frans-news__card">
             <strong>Frans Editor</strong>
-            <span className="frans-news__label">Grátis no GitHub</span>
+            <span className="frans-news__label">Em desenvolvimento</span>
+          </li>
+          <li className="frans-news__card">
+            <strong>Frans WhatsApp</strong>
+            <p className="frans-news__card-line">App de WhatsApp para atendimento em equipe.</p>
+            <p className="frans-news__card-body">
+              O administrador conecta o número por QR code e a equipe atende pela mesma caixa de
+              entrada. Uma versão nova está em preparação, com equipe, atribuição de atendimento e
+              nomes dos contatos.
+            </p>
+            <span className="frans-news__label">Em desenvolvimento</span>
           </li>
         </ul>
       </div>

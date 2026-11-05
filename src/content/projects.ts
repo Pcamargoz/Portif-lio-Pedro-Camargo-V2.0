@@ -195,12 +195,12 @@ export const projects: Project[] = [
     status: 'Disponível',
     categories: ['Distribuição', 'Desktop'],
     summary:
-      'Instaladores públicos dos apps Frans para Mac e Windows e página de download.',
+      'Página de download dos apps Frans: Orquestrador para Mac, Windows e Linux; Editor e WhatsApp em desenvolvimento.',
     descriptionLead:
-      'Instaladores públicos dos apps Frans para Mac (.dmg) e Windows (.exe) e a página de download.',
+      'Instaladores do Frans Orquestrador para Mac (.dmg), Windows (.exe) e Linux (.deb/AppImage) e a página de download.',
     descriptionBody:
-      'O repositório frans-releases reúne os instaladores e publica a página de download via GitHub Pages.',
-    tech: ['GitHub Releases', 'GitHub Pages', 'macOS', 'Windows'],
+      'A página publica os instaladores via GitHub Pages. O Frans Editor e o Frans WhatsApp aparecem como em desenvolvimento.',
+    tech: ['GitHub Releases', 'GitHub Pages', 'macOS', 'Windows', 'Linux'],
     media: {
       type: 'placeholder',
       caption: 'Fig. 05 · Página de download dos apps Frans.',
@@ -210,11 +210,6 @@ export const projects: Project[] = [
         label: 'Baixar',
         href: 'https://pcamargoz.github.io/frans-releases/',
         kind: 'live',
-      },
-      {
-        label: 'Ver código',
-        href: 'https://github.com/Pcamargoz/frans-releases',
-        kind: 'github',
       },
     ],
     githubRepo: 'Pcamargoz/frans-releases',
