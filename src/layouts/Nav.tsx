@@ -35,16 +35,38 @@ export default function Nav() {
   }, []);
 
   // Fecha o menu mobile com Escape e devolve foco ao botão.
+  // T-111: com o menu aberto, Tab circula entre o botão Fechar e os links.
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpen(false);
         toggleRef.current?.focus();
+        return;
+      }
+      if (e.key !== 'Tab' || !toggleRef.current) return;
+      const links = Array.from(
+        document.querySelectorAll<HTMLElement>('#menu-mobile a[href]'),
+      );
+      const ciclo = [toggleRef.current, ...links];
+      const atual = ciclo.indexOf(document.activeElement as HTMLElement);
+      const ultimo = ciclo.length - 1;
+      if (atual === -1 || (e.shiftKey ? atual === 0 : atual === ultimo)) {
+        e.preventDefault();
+        ciclo[e.shiftKey ? ultimo : 0].focus();
       }
     };
+    // Se a tela passar para desktop com o menu aberto, fecha (painel e botão somem).
+    const desktop = window.matchMedia('(min-width: 881px)');
+    const onDesktop = () => {
+      if (desktop.matches) setOpen(false);
+    };
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    desktop.addEventListener('change', onDesktop);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      desktop.removeEventListener('change', onDesktop);
+    };
   }, [open]);
 
   const closeMenu = () => {

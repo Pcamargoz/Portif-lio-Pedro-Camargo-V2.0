@@ -8,14 +8,26 @@
   align-items: center;
   gap: 24px;
   padding: 18px var(--pad-x);
+  transition: border-color .4s ease;
+}
+/* T-111: fundo e blur ficam num pseudo-elemento. backdrop-filter no próprio
+   .nav cria bloco de contenção e prendia o .nav__mobile (fixed) em 80 px. */
+.nav::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1px; /* cobre também a borda de 1 px do estado .scrolled */
+  z-index: -1;
+  pointer-events: none;
   background: linear-gradient(180deg, rgba(14,13,11,0.85) 0%, rgba(14,13,11,0) 100%);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  transition: background .4s ease, border-color .4s ease;
+  transition: background .4s ease;
 }
 .nav.scrolled {
-  background: rgba(14,13,11,0.92);
   border-bottom: 1px solid var(--line-soft);
+}
+.nav.scrolled::before {
+  background: rgba(14,13,11,0.92);
 }
 
 .nav__mark {
@@ -130,6 +142,11 @@
   border-radius: 999px;
   cursor: pointer;
 }
+/* T-111: o botão Fechar fica acima do painel aberto */
+.nav__toggle[aria-expanded='true'] {
+  position: relative;
+  z-index: 91;
+}
 .nav__toggle-bar {
   display: block;
   height: 1.5px;
@@ -154,9 +171,9 @@
   z-index: 90;
   display: grid;
   place-items: center;
-  background: rgba(14,13,11,0.97);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgb(14,13,11);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 /* o atributo `hidden` (controlado pelo React) precisa vencer o display: grid */
 .nav__mobile[hidden] {
