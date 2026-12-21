@@ -17,6 +17,12 @@ export interface ProjectMedia {
   caption: string;
 }
 
+export interface ProjectLoopMedia {
+  webm: string;
+  mp4: string;
+  poster: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -37,7 +43,9 @@ export interface Project {
   /** Botão de demo desabilitado ("em breve") enquanto não existe URL de demo. */
   demoSoon?: boolean;
   /** Acento visual restrito ao bloco Frans. */
-  accent?: 'frans';
+  accent?: 'frans' | 'rhaco' | 'casa';
+  brandLogo?: string;
+  loopMedia?: ProjectLoopMedia;
 }
 
 export type SystemStatus = 'Em produção' | 'Em desenvolvimento' | 'Finalizado';

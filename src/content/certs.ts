@@ -49,3 +49,23 @@ export const certExtras: string[] = [
   'Inglês como Segundo Idioma · Pearson / Nippo',
   '+ dezenas de outras certificações técnicas',
 ];
+export const recognition2026 = {
+  title: 'Certificado de Reconhecimento',
+  program: 'Programa Gente A+',
+  issuer: 'Faktory',
+  date: '2026-12-11',
+  dateLabel: '11 de dezembro de 2026',
+  description: 'A indicação para o Destaque 2026 veio dos próprios colegas.',
+  postUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7537521038805504000/',
+  certificate: {
+    src: '/media/portfolio-reconhecimento.webp',
+    alt: 'Certificado da Faktory que reconhece Pedro Santos como Destaque 2026 do Programa Gente A+',
+    width: 480,
+    height: 853,
+  },
+  photos: [
+    { src: '/media/portfolio-reconhecimento-01.webp', alt: 'Primeiro registro em grupo na entrega do reconhecimento', width: 825, height: 1100 },
+    { src: '/media/portfolio-reconhecimento-02.webp', alt: 'Segundo registro em grupo na entrega do reconhecimento', width: 480, height: 853 },
+    { src: '/media/portfolio-reconhecimento-03.webp', alt: 'Pedro com a medalha do reconhecimento', width: 480, height: 853 },
+  ],
+};

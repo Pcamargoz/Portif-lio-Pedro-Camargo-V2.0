@@ -218,6 +218,59 @@ export const projects: Project[] = [
   },
 ];
 
+export const deliveredProjects: Project[] = [
+  {
+    slug: 'rhaco-usinagem',
+    title: 'Rhaco Usinagem',
+    status: 'Entregue',
+    categories: ['Site institucional'],
+    summary: 'Site para apresentar serviços e peças da oficina e facilitar pedidos de orçamento.',
+    descriptionLead: 'Uma presença digital para a oficina de usinagem e manutenção industrial de Sorocaba.',
+    descriptionBody: 'O site explica como a Rhaco atende a partir de um desenho técnico ou de uma peça de amostra. As fotos de oficina ajudam a mostrar o tipo de componente fabricado ou recuperado e orientam o visitante antes do primeiro contato.',
+    features: [
+      'Apresentação de fabricação, recuperação de peças e manutenção em campo.',
+      'Galeria com peças que passaram pela oficina.',
+      'Orientação sobre medidas, material, aplicação e prazo, com acesso ao orçamento pelo WhatsApp.',
+    ],
+    tech: [],
+    media: { type: 'image', src: '/media/portfolio-rhaco-capa.webp', alt: 'Ferramenta de corte usinando um eixo metálico', caption: 'Imagem de abertura do site da Rhaco.' },
+    links: [{ label: 'Visitar site da Rhaco', href: 'https://rhacousinagem.com.br/', kind: 'live' }],
+    fallbackStats: { stars: 0, languages: [], pushedAt: null },
+    accent: 'rhaco',
+    brandLogo: '/media/portfolio-rhaco-logo.webp',
+    loopMedia: {
+      webm: '/media/rhaco-usinagem-loop.webm',
+      mp4: '/media/rhaco-usinagem-loop.mp4',
+      poster: '/media/rhaco-usinagem-loop-poster.jpg',
+    },
+  },
+  {
+    slug: 'casa-de-origem-atelie',
+    title: 'Casa de Origem Ateliê',
+    status: 'Entregue',
+    categories: ['Protótipo de loja e cursos'],
+    summary: 'Protótipo navegável que reúne cursos de arte manual, loja e área da aluna.',
+    descriptionLead: 'Uma experiência digital para apresentar o ateliê e explorar o catálogo de cursos e produtos.',
+    descriptionBody: 'A entrega reúne vitrine, carrinho demonstrativo e área da aluna. O protótipo público usa dados de exemplo e simula o fluxo de compra sem cobrança. A identidade visual é de Ik Design, Emily Rodrigues.',
+    features: [
+      'Catálogo com busca e filtros por técnica, formato e nível.',
+      'Vitrine de produtos e simulação de carrinho.',
+      'Guia de navegação, opção de letra maior e temas claro, escuro e automático.',
+    ],
+    tech: [],
+    media: { type: 'image', src: '/media/portfolio-casa-capa.webp', alt: 'Mãos bordando o nome Casa de Origem em um bastidor', caption: 'Fotografia do acervo público do ateliê.' },
+    links: [{ label: 'Visitar protótipo do ateliê', href: 'https://fronend-casa-de-origem.vercel.app/', kind: 'live' }],
+    fallbackStats: { stars: 0, languages: [], pushedAt: null },
+    accent: 'casa',
+    brandLogo: '/media/portfolio-casa-logo.webp',
+    loopMedia: {
+      webm: '/media/casa-de-origem-loop.webm',
+      mp4: '/media/casa-de-origem-loop.mp4',
+      poster: '/media/casa-de-origem-loop-poster.jpg',
+    },
+  },
+];
+
 export function getProject(slug: string): Project | undefined {
-  return projects.find((p) => p.slug === slug);
+  return [...projects, ...deliveredProjects].find((project) => project.slug === slug);
 }

@@ -1,25 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import './Nav.css';
 
 interface NavItem {
   num: string;
   label: string;
-  hash: string;
+  to: string;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { num: '01', label: 'Projetos', hash: '#projetos' },
-  { num: '02', label: 'Sistemas', hash: '#sistemas' },
-  { num: '03', label: 'Sobre', hash: '#sobre' },
-  { num: '04', label: 'Atuação', hash: '#atuacao' },
-  { num: '05', label: 'Certs', hash: '#certificacoes' },
-  { num: '06', label: 'Stack', hash: '#stack' },
-  { num: '07', label: 'Trajetória', hash: '#trajetoria' },
-  { num: '08', label: 'Contato', hash: '#contato' },
+  { num: '01', label: 'Projetos', to: '/projetos' },
+  { num: '02', label: 'Sistemas', to: '/#sistemas' },
+  { num: '03', label: 'Sobre', to: '/#sobre' },
+  { num: '04', label: 'Atuação', to: '/#atuacao' },
+  { num: '05', label: 'Certs', to: '/#certificacoes' },
+  { num: '06', label: 'Stack', to: '/#stack' },
+  { num: '07', label: 'Trajetória', to: '/#trajetoria' },
+  { num: '08', label: 'Contato', to: '/#contato' },
 ];
 
 export default function Nav() {
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [photoFailed, setPhotoFailed] = useState(false);
@@ -73,7 +74,7 @@ export default function Nav() {
 
       <nav className="nav__links" aria-label="Navegação principal">
         {NAV_ITEMS.map((item) => (
-          <Link key={item.hash} to={`/${item.hash}`}>
+          <Link key={item.to} to={item.to} aria-current={pathname === item.to ? 'page' : undefined}>
             <span>{item.num}</span> {item.label}
           </Link>
         ))}
@@ -105,7 +106,7 @@ export default function Nav() {
       >
         <nav className="nav__mobile-links" aria-label="Navegação principal (mobile)">
           {NAV_ITEMS.map((item) => (
-            <Link key={item.hash} to={`/${item.hash}`} onClick={closeMenu}>
+            <Link key={item.to} to={item.to} onClick={closeMenu} aria-current={pathname === item.to ? 'page' : undefined}>
               <span>{item.num}</span> {item.label}
             </Link>
           ))}

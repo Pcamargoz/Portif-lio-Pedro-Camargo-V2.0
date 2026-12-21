@@ -74,7 +74,7 @@
   margin-top: 6px;
   transition: transform .35s ease;
 }
-.project-card:hover .project-card__cta {
+.project-card:hover .project-card__cta:not(.project-card__detail) {
   transform: translateX(6px);
 }
 
@@ -108,4 +108,72 @@
 }
 .project-card[data-accent='frans']:hover {
   border-color: var(--frans-red);
+}
+
+:is(.project-card, .project-page)[data-accent='rhaco'] {
+  --accent: #a3ccf4;
+  --case-panel: #091322;
+  --case-logo-bg: #091322;
+}
+
+:is(.project-card, .project-page)[data-accent='casa'] {
+  --accent: #e5b69d;
+  --mute: #a59b90;
+  --case-panel: #30221b;
+  --case-logo-bg: #f2e8db;
+}
+
+.project-card:has(.project-card__brand) {
+  background: var(--case-panel);
+}
+
+.project-card:has(.project-card__brand) .project-card__top {
+  align-items: center;
+  min-height: 64px;
+}
+
+.project-card__brand,
+.project-page__brand {
+  display: block;
+  padding: 8px;
+  background: var(--case-logo-bg);
+  object-fit: contain;
+}
+
+[data-accent='rhaco'] :is(.project-card__brand, .project-page__brand) {
+  height: 64px;
+  padding: 0;
+  object-fit: cover;
+}
+
+.project-card__cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.project-card:has(.project-card__brand) .project-card__cta { margin-top: auto; }
+
+.project-card:focus-visible,
+.project-card:has(.project-card__detail:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.project-card__detail {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.project-card__detail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card, .project-card__cta { transition: none; }
 }

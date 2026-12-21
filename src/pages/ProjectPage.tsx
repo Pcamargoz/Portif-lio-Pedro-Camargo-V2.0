@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { projects, getProject } from '../content/projects';
+import { deliveredProjects, projects, getProject } from '../content/projects';
 import type { ProjectLink } from '../content/types';
 import { Kicker } from '../components/Kicker';
 import { TagList } from '../components/TagList';
@@ -72,25 +72,30 @@ export default function ProjectPage() {
     return <NotFoundPage />;
   }
 
-  const index = projects.findIndex((p) => p.slug === project.slug);
-  const prev = projects[index - 1];
-  const next = projects[index + 1];
+  const collection = project.brandLogo ? deliveredProjects : projects;
+  const index = collection.indexOf(project);
+  const prev = collection[index - 1];
+  const next = collection[index + 1];
 
   return (
     <article className="section project-page" data-accent={project.accent}>
       <nav className="project-page__breadcrumb" aria-label="Trilha de navegação">
-        <Link to="/#projetos" className="inline-link project-page__back">
+        <Link to={project.brandLogo ? '/projetos' : '/#projetos'} className="inline-link project-page__back">
           ← Todos os projetos
         </Link>
       </nav>
 
       <header className="project-page__header">
-        <div className="project-page__index" aria-hidden="true">
+        {project.brandLogo ? (
+          <img className="project-page__brand" src={project.brandLogo} alt="" width="160" height="64" />
+        ) : (
+          <div className="project-page__index" aria-hidden="true">
           <span className="project-page__index-num">
             {String(index + 1).padStart(2, '0')}
           </span>
           <span className="project-page__index-label">PROJETO</span>
-        </div>
+          </div>
+        )}
         <div className="project-page__meta">
           <Kicker tone="accent">{project.status}</Kicker>
           <Kicker tone="muted">{project.categories.join(' · ')}</Kicker>
@@ -118,10 +123,12 @@ export default function ProjectPage() {
             </aside>
           )}
 
-          <div className="project-page__tech">
-            <h2 className="project-page__subheading">Tecnologias</h2>
-            <TagList tags={project.tech} label="Tecnologias do projeto" />
-          </div>
+          {project.tech.length > 0 && (
+            <div className="project-page__tech">
+              <h2 className="project-page__subheading">Tecnologias</h2>
+              <TagList tags={project.tech} label="Tecnologias do projeto" />
+            </div>
+          )}
 
           <GitHubStats repo={project.githubRepo} fallback={project.fallbackStats} />
         </div>

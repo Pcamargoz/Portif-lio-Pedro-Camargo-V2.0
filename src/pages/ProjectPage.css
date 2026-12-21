@@ -176,3 +176,15 @@
 .project__links .btn { min-height: 44px; }
 
 .project-page__back { display: inline-flex; align-items: center; min-height: 44px; }
+
+.project-page__brand { grid-area: index; }
+
+.project-page:has(.project-page__brand) .project-page__header {
+  background: var(--case-panel);
+  padding: clamp(18px, 4vw, 44px);
+  border-top: 2px solid var(--accent);
+}
+
+.project-page:has(.project-page__brand) .project-page__title {
+  font-size: clamp(38px, 6vw, 88px);
+}

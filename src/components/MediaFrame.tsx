@@ -1,8 +1,147 @@
-import type { ProjectMedia } from '../content/types';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { RefObject } from 'react';
+import type { ProjectLoopMedia, ProjectMedia } from '../content/types';
 import './MediaFrame.css';
 
 interface MediaFrameProps {
   media: ProjectMedia;
+}
+
+interface ProjectLoopProps {
+  media: ProjectLoopMedia;
+  fallback: ProjectMedia;
+  title: string;
+  fallbackFocus: RefObject<HTMLAnchorElement>;
+}
+
+export function ProjectLoop({ media, fallback, title, fallbackFocus }: ProjectLoopProps) {
+  const frame = useRef<HTMLDivElement>(null);
+  const player = useRef<HTMLVideoElement>(null);
+  const control = useRef<HTMLButtonElement>(null);
+  const userPaused = useRef(false);
+  const [reduced, setReduced] = useState(true);
+  const [visible, setVisible] = useState(false);
+  const [pageVisible, setPageVisible] = useState(!document.hidden);
+  const [seen, setSeen] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [showFrame, setShowFrame] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [posterFailed, setPosterFailed] = useState(false);
+  const load = seen && !reduced && !failed;
+
+  const restoreFocus = useCallback(() => {
+    if (document.activeElement === control.current) fallbackFocus.current?.focus();
+  }, [fallbackFocus]);
+
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updateMotion = () => {
+      setReduced(preference.matches);
+      if (preference.matches) {
+        restoreFocus();
+        player.current?.pause();
+        setVisible(false);
+        setPlaying(false);
+        setShowFrame(false);
+      }
+    };
+    const updateVisibility = () => setPageVisible(!document.hidden);
+    updateMotion();
+    document.addEventListener('visibilitychange', updateVisibility);
+    preference.addEventListener('change', updateMotion);
+    return () => {
+      document.removeEventListener('visibilitychange', updateVisibility);
+      preference.removeEventListener('change', updateMotion);
+    };
+  }, [restoreFocus]);
+
+  useEffect(() => {
+    if (reduced || !frame.current || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisible(entry.isIntersecting);
+      if (entry.isIntersecting) setSeen(true);
+    });
+    observer.observe(frame.current);
+    return () => observer.disconnect();
+  }, [reduced]);
+
+  const play = useCallback((video: HTMLVideoElement) => {
+    video.muted = true;
+    void video.play().catch((error: unknown) => {
+      if (player.current !== video || !video.paused) return;
+      if (error instanceof DOMException && error.name === 'AbortError') return;
+      setPlaying(false);
+      setShowFrame(false);
+    });
+  }, []);
+
+  useEffect(() => {
+    const video = player.current;
+    if (!video) return;
+    if (visible && pageVisible && !userPaused.current) {
+      play(video);
+    } else {
+      video.pause();
+    }
+    return () => video.pause();
+  }, [load, visible, pageVisible, play]);
+
+  function togglePlayback() {
+    const video = player.current;
+    if (!video) return;
+    userPaused.current = !video.paused;
+    if (userPaused.current) video.pause();
+    else play(video);
+  }
+
+  function showPoster() {
+    restoreFocus();
+    setFailed(true);
+    setPlaying(false);
+    setShowFrame(false);
+  }
+
+  const action = playing ? 'Pausar' : 'Reproduzir';
+
+  return (
+    <div className="project-loop" ref={frame}>
+      <img
+        src={posterFailed ? fallback.src : media.poster}
+        alt={posterFailed ? fallback.alt : `Prévia do site de ${title}`}
+        width="1280"
+        height="800"
+        loading="lazy"
+        onError={() => setPosterFailed(true)}
+      />
+      {load && (
+        <>
+          <video
+            ref={player}
+            className={showFrame ? 'project-loop__video is-visible' : 'project-loop__video'}
+            aria-hidden="true"
+            muted
+            playsInline
+            loop
+            preload="none"
+            onPlaying={() => {
+              setPlaying(true);
+              setShowFrame(true);
+            }}
+            onPause={() => setPlaying(false)}
+            onError={(event) => {
+              if (event.target === event.currentTarget) showPoster();
+            }}
+          >
+            <source src={media.webm} type="video/webm" />
+            <source src={media.mp4} type="video/mp4" onError={showPoster} />
+          </video>
+          <button ref={control} type="button" className="project-loop__control" onClick={togglePlayback} aria-label={`${action} prévia de ${title}`}>
+            {action} prévia
+          </button>
+        </>
+      )}
+    </div>
+  );
 }
 
 /**

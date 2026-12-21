@@ -243,3 +243,81 @@
 @media (max-width: 700px) {
   .cert-extra { grid-template-columns: 1fr; }
 }
+.recognition {
+  --recognition-navy: #0c2438;
+  --recognition-panel: #16354d;
+  --recognition-text: #eaf3f9;
+  --recognition-lime: #d5dd26;
+  margin-bottom: clamp(32px, 6vw, 72px);
+  padding: clamp(18px, 4vw, 56px);
+  border-top: 4px solid var(--recognition-lime);
+  border-radius: 12px;
+  background: var(--recognition-navy);
+  color: var(--recognition-text);
+  font-family: var(--sans);
+}
+
+.recognition__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 240px);
+  gap: clamp(18px, 4vw, 40px);
+  align-items: center;
+}
+
+.recognition__program {
+  margin: 0 0 10px;
+  color: var(--recognition-lime);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.recognition h3 {
+  margin: 0;
+  font-size: clamp(30px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.recognition a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--recognition-lime);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.recognition a:focus-visible {
+  outline: 2px solid var(--recognition-lime);
+  outline-offset: 4px;
+}
+
+.recognition__certificate img,
+.recognition__photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: var(--recognition-panel);
+}
+
+.recognition__photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recognition__photos img {
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+}
+
+@media (max-width: 620px) {
+  .recognition__intro, .recognition__photos { grid-template-columns: 1fr; }
+  .recognition__certificate { width: min(100%, 240px); }
+}
