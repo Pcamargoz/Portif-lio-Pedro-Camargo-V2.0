@@ -10,12 +10,12 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { num: '01', label: 'Projetos', to: '/projetos' },
-  { num: '02', label: 'Sistemas', to: '/#sistemas' },
-  { num: '03', label: 'Sobre', to: '/#sobre' },
-  { num: '04', label: 'Atuação', to: '/#atuacao' },
-  { num: '05', label: 'Certs', to: '/#certificacoes' },
-  { num: '06', label: 'Stack', to: '/#stack' },
-  { num: '07', label: 'Trajetória', to: '/#trajetoria' },
+  { num: '02', label: 'Sobre', to: '/#sobre' },
+  { num: '03', label: 'Atuação', to: '/#atuacao' },
+  { num: '04', label: 'Certs', to: '/#certificacoes' },
+  { num: '05', label: 'Stack', to: '/#stack' },
+  { num: '06', label: 'Trajetória', to: '/#trajetoria' },
+  { num: '07', label: 'Sistemas', to: '/#sistemas' },
   { num: '08', label: 'Contato', to: '/#contato' },
 ];
 

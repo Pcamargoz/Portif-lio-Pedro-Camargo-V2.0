@@ -72,29 +72,31 @@ function Badge({ kind, size }: { kind: Certification['badge']; size: number }) {
   }
 }
 
-function Recognition() {
+export function Recognition() {
   const { title, program, issuer, date, dateLabel, description, postUrl, certificate, photos } = recognition2026;
 
   return (
-    <section className="recognition" aria-labelledby="reconhecimento-titulo">
-      <div className="recognition__intro">
-        <div>
-          <p className="recognition__program">{program}</p>
-          <h3 id="reconhecimento-titulo">Destaque 2026</h3>
-          <p>{title} · {issuer}</p>
-          <p><time dateTime={date}>{dateLabel}</time></p>
-          <p>{description}</p>
-          <a href={postUrl}>Ver publicação original no LinkedIn ↗</a>
+    <section className="section recognition-section" id="destaque-2026" aria-labelledby="reconhecimento-titulo">
+      <div className="recognition">
+        <div className="recognition__intro">
+          <div>
+            <p className="recognition__program">{program}</p>
+            <h2 id="reconhecimento-titulo">Destaque 2026</h2>
+            <p>{title} · {issuer}</p>
+            <p><time dateTime={date}>{dateLabel}</time></p>
+            <p>{description}</p>
+            <a href={postUrl}>Ver publicação original no LinkedIn ↗</a>
+          </div>
+          <a className="recognition__certificate" href={certificate.src} aria-label="Abrir imagem do certificado em tamanho original">
+            <img {...certificate} loading="lazy" />
+          </a>
         </div>
-        <a className="recognition__certificate" href={certificate.src} aria-label="Abrir imagem do certificado em tamanho original">
-          <img {...certificate} loading="lazy" />
-        </a>
+        <ul className="recognition__photos" aria-label="Fotos da publicação">
+          {photos.map((photo) => (
+            <li key={photo.src}><img {...photo} loading="lazy" /></li>
+          ))}
+        </ul>
       </div>
-      <ul className="recognition__photos" aria-label="Fotos da publicação">
-        {photos.map((photo) => (
-          <li key={photo.src}><img {...photo} loading="lazy" /></li>
-        ))}
-      </ul>
     </section>
   );
 }
@@ -130,7 +132,7 @@ export function Certs() {
   return (
     <section className="section certs-feature" id="certificacoes">
       <SectionHeading
-        number="/ 05"
+        number="/ 04"
         title="Especialização & certificações"
         id="certificacoes-titulo"
       />
@@ -154,8 +156,6 @@ export function Certs() {
           <p className="cf-meta-text">{certsIntro.metaText}</p>
         </div>
       </div>
-
-      <Recognition />
 
       <div className="cert-grid">
         {certifications.map((cert) => (

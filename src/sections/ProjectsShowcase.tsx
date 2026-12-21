@@ -4,7 +4,7 @@ import { ProjectCard } from '../components/ProjectCard';
 import './ProjectsShowcase.css';
 
 /**
- * Vitrine de projetos em evidência — primeira seção após o hero.
+ * Vitrine de projetos selecionados.
  * Grid de ProjectCard (1 col mobile, 2 cols ≥900px).
  */
 export function ProjectsShowcase() {

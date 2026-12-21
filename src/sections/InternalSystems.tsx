@@ -16,7 +16,7 @@ const ExternalIcon = () => (
 );
 
 /**
- * Portal dos sistemas práticos na home (/ 02). Não expõe os sistemas
+ * Portal dos sistemas práticos na home. Não expõe os sistemas
  * diretamente: apresenta a identidade visual e um botão que, por enquanto,
  * abre um aviso "Em breve" — a área dedicada permanece indisponível.
  */
@@ -25,7 +25,7 @@ export function InternalSystems() {
 
   return (
     <section className="section sistemas" id="sistemas">
-      <SectionHeading number="/ 02" title="Sistemas Internos da Empresa" id="sistemas-titulo" />
+      <SectionHeading number="/ 07" title="Sistemas Internos da Empresa" id="sistemas-titulo" />
 
       <p className="sistemas__badge-row">
         <span className="system-status system-status--wip sistemas__badge">
